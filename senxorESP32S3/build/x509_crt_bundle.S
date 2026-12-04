@@ -1,4 +1,4 @@
-/* * Data converted from H:/github-repository/Thermal-ESP32-Demo/Source_Codes/senxorESP32S3/build/esp-idf/mbedtls/x509_crt_bundle
+/* * Data converted from H:/gitlab-repository/Thermal-ESP32-Demo/senxorESP32S3/build/esp-idf/mbedtls/x509_crt_bundle
  */
 .data
 #if !defined (__APPLE__) && !defined (__linux__)
@@ -4386,3 +4386,7 @@ _binary_x509_crt_bundle_end: /* for objcopy compatibility */
 .global x509_crt_bundle_length
 x509_crt_bundle_length:
 .long 69876
+
+#if defined (__linux__)
+.section .note.GNU-stack,"",@progbits
+#endif

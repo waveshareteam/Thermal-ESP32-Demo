@@ -2,34 +2,34 @@
 	"sources" : 
 	[
 		{
-			"file" : "H:/github-repository/Thermal-ESP32-Demo/Source_Codes/senxorESP32S3/build/CMakeFiles/bootloader"
+			"file" : "H:/gitlab-repository/Thermal-ESP32-Demo/senxorESP32S3/build/CMakeFiles/bootloader"
 		},
 		{
-			"file" : "H:/github-repository/Thermal-ESP32-Demo/Source_Codes/senxorESP32S3/build/CMakeFiles/bootloader.rule"
+			"file" : "H:/gitlab-repository/Thermal-ESP32-Demo/senxorESP32S3/build/CMakeFiles/bootloader.rule"
 		},
 		{
-			"file" : "H:/github-repository/Thermal-ESP32-Demo/Source_Codes/senxorESP32S3/build/CMakeFiles/bootloader-complete.rule"
+			"file" : "H:/gitlab-repository/Thermal-ESP32-Demo/senxorESP32S3/build/CMakeFiles/bootloader-complete.rule"
 		},
 		{
-			"file" : "H:/github-repository/Thermal-ESP32-Demo/Source_Codes/senxorESP32S3/build/bootloader-prefix/src/bootloader-stamp/bootloader-build.rule"
+			"file" : "H:/gitlab-repository/Thermal-ESP32-Demo/senxorESP32S3/build/bootloader-prefix/src/bootloader-stamp/bootloader-build.rule"
 		},
 		{
-			"file" : "H:/github-repository/Thermal-ESP32-Demo/Source_Codes/senxorESP32S3/build/bootloader-prefix/src/bootloader-stamp/bootloader-configure.rule"
+			"file" : "H:/gitlab-repository/Thermal-ESP32-Demo/senxorESP32S3/build/bootloader-prefix/src/bootloader-stamp/bootloader-configure.rule"
 		},
 		{
-			"file" : "H:/github-repository/Thermal-ESP32-Demo/Source_Codes/senxorESP32S3/build/bootloader-prefix/src/bootloader-stamp/bootloader-download.rule"
+			"file" : "H:/gitlab-repository/Thermal-ESP32-Demo/senxorESP32S3/build/bootloader-prefix/src/bootloader-stamp/bootloader-download.rule"
 		},
 		{
-			"file" : "H:/github-repository/Thermal-ESP32-Demo/Source_Codes/senxorESP32S3/build/bootloader-prefix/src/bootloader-stamp/bootloader-install.rule"
+			"file" : "H:/gitlab-repository/Thermal-ESP32-Demo/senxorESP32S3/build/bootloader-prefix/src/bootloader-stamp/bootloader-install.rule"
 		},
 		{
-			"file" : "H:/github-repository/Thermal-ESP32-Demo/Source_Codes/senxorESP32S3/build/bootloader-prefix/src/bootloader-stamp/bootloader-mkdir.rule"
+			"file" : "H:/gitlab-repository/Thermal-ESP32-Demo/senxorESP32S3/build/bootloader-prefix/src/bootloader-stamp/bootloader-mkdir.rule"
 		},
 		{
-			"file" : "H:/github-repository/Thermal-ESP32-Demo/Source_Codes/senxorESP32S3/build/bootloader-prefix/src/bootloader-stamp/bootloader-patch.rule"
+			"file" : "H:/gitlab-repository/Thermal-ESP32-Demo/senxorESP32S3/build/bootloader-prefix/src/bootloader-stamp/bootloader-patch.rule"
 		},
 		{
-			"file" : "H:/github-repository/Thermal-ESP32-Demo/Source_Codes/senxorESP32S3/build/bootloader-prefix/src/bootloader-stamp/bootloader-update.rule"
+			"file" : "H:/gitlab-repository/Thermal-ESP32-Demo/senxorESP32S3/build/bootloader-prefix/src/bootloader-stamp/bootloader-update.rule"
 		}
 	],
 	"target" : 
