@@ -20,5 +20,5 @@
     "--query-driver=**",
     "--compile-commands-dir=h:\\gitlab-repository\\Thermal-ESP32-Demo\\senxorESP32S3\\build"
   ],
-  "idf.port": "COM93"
+  "idf.port": "COM58"
 }
