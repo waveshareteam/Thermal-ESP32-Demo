@@ -132,7 +132,7 @@ void blufi_dh_negotiate_data_handler(uint8_t *data, int len, uint8_t **output_da
 				return;
 			}//End if
 
-			ret = mbedtls_dhm_calc_secret( &blufi_sec->dhm,blufi_sec->share_key,SHARE_KEY_BIT_LEN,&blufi_sec->share_len,Drv_fillRand, NULL);
+			ret = mbedtls_dhm_calc_secret( &blufi_sec->dhm,blufi_sec->share_key,SHARE_KEY_LEN,&blufi_sec->share_len,Drv_fillRand, NULL);
 			if (ret)
 			{
 				btc_blufi_report_error(ESP_BLUFI_DH_PARAM_ERROR);

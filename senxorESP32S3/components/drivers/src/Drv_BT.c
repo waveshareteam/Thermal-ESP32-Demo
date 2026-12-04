@@ -7,6 +7,7 @@
 #include "Drv_BT.h"
 #include "MCU_Dependent.h"
 #include "cJSON.h"
+#include "esp_gatt_common_api.h"
 #include "esp_wifi.h"
 #include "sdkconfig.h"
 #include <stddef.h>
@@ -361,6 +362,13 @@ static void Drv_Blufi_Init()
 		return;
 	}//End if
 
+	//Limit the GATT MTU so that the BluFi phone app fragments its frames
+	//correctly. The BluFi frame header's data_len field is 8 bits (max 255),
+	//so a frame carrying more than 255 data bytes overflows that field. With
+	//the default 517-byte MTU some apps send oversized, malformed frames that
+	//the ESP-IDF v5.4 BluFi stack rejects ("Invalid data length").
+	esp_ble_gatt_set_local_mtu(256);
+
 	//Register callbacks
 	ret = esp_blufi_register_callbacks(&blufiCallbackObj);
 	if(ret)
@@ -458,18 +466,13 @@ static void Drv_BluFi_Advertise(char* devName)
 		return;
 	}
 
-	char* tmpBuff = malloc(sizeof(char)*BLUFI_BUFF_LEN);
-	memcpy(tmpBuff, BLUFI_FILTER_ID, strlen(BLUFI_FILTER_ID));
-	memcpy(tmpBuff+strlen(BLUFI_FILTER_ID), devName, BLUFI_BUFF_LEN - strlen(BLUFI_FILTER_ID));
+	char tmpBuff[BLUFI_BUFF_LEN];
+	memset(tmpBuff, 0, sizeof(tmpBuff));
+	strncpy(tmpBuff, BLUFI_FILTER_ID, sizeof(tmpBuff) - 1);
+	strncat(tmpBuff, devName, sizeof(tmpBuff) - strlen(tmpBuff) - 1);
 
 	esp_ble_gap_set_device_name(tmpBuff);
-
-
 	esp_ble_gap_config_adv_data(&blufi_adv_data_custom);
-
-//	snprintf(tmpBuff,sizeof(BLUFI_FILTER_ID"%s"),BLUFI_FILTER_ID"%s",devName);
-
-	free(tmpBuff);
 
 }
 
@@ -620,12 +623,15 @@ void Drv_BluFi_SendCtmDataJson(cJSON* mJson)
 	}
 
 	cJSON *root = cJSON_CreateObject();
-	cJSON_AddItemToObject(root, BLUFI_CTM_JSON_ROOT, mJson);
-	
+	cJSON_AddItemReferenceToObject(root, BLUFI_CTM_JSON_ROOT, mJson);
 
-	const char* jsonStr = cJSON_PrintUnformatted(root);
-	esp_blufi_send_custom_data((uint8_t*)jsonStr, strlen(jsonStr));
-	cJSON_free(root);
+	char* jsonStr = cJSON_PrintUnformatted(root);
+	if(jsonStr)
+	{
+		esp_blufi_send_custom_data((uint8_t*)jsonStr, strlen(jsonStr));
+		cJSON_free(jsonStr);
+	}
+	cJSON_Delete(root);
 }
 
 /*
@@ -641,28 +647,41 @@ void Drv_BluFi_GetCtmDataJson(char* jsonStr, char* jsonOut)
 	if(root == 0)
 	{
 		ESP_LOGE(BTTAG,"Custom data is null");
-		cJSON_Delete(root);
 		return;
 	}
 
 	if(jsonOut == 0)
 	{
+		cJSON_Delete(root);
 		return;
 	}
+
 	cJSON *ctmDataJson =  cJSON_GetObjectItem(root, BLUFI_CTM_JSON_ROOT);
 	if(!ctmDataJson)
 	{
 		ESP_LOGE(BTTAG,"Invalid ctmDataJson");
+		cJSON_Delete(root);
+		return;
 	}
+
 	char* tmp = cJSON_PrintUnformatted(ctmDataJson);
-	memcpy(jsonOut, tmp, strlen(tmp));
-	
+	if(tmp)
+	{
+		strncpy(jsonOut, tmp, BLUFI_BUFF_LEN - 1);
+		jsonOut[BLUFI_BUFF_LEN - 1] = '\0';
+		cJSON_free(tmp);
+	}
+
 	cJSON* blufiDevOpModeObj = cJSON_GetObjectItem(ctmDataJson,BLUFI_JSON_DEV_OPMODE);
 	if(blufiDevOpModeObj)
 	{
-		char* tBlufi_dev_opMode = cJSON_GetObjectItem(ctmDataJson,BLUFI_JSON_DEV_OPMODE)->valuestring;
-		NVS_WriteStr(BLUFI_OPMODE_NVS_KEY,tBlufi_dev_opMode);
+		char* tBlufi_dev_opMode = blufiDevOpModeObj->valuestring;
+		if(tBlufi_dev_opMode)
+		{
+			NVS_WriteStr(BLUFI_OPMODE_NVS_KEY,tBlufi_dev_opMode);
+		}
 	}
 
+	cJSON_Delete(root);
 }
 

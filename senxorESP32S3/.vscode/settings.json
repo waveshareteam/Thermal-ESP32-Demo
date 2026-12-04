@@ -6,16 +6,19 @@
     "board/esp32s3-builtin.cfg"
   ],
   "idf.flashType": "UART",
-  "idf.currentSetup": "C:\\Users\\linzr\\esp\\v5.4.1\\esp-idf",
+  "idf.currentSetup": "C:\\esp\\v5.4.4\\esp-idf",
   "idf.customExtraVars": {
     "OPENOCD_SCRIPTS": "e:\\esp-idf\\tools\\tools\\openocd-esp32\\v0.12.0-esp32-20240318/openocd-esp32/share/openocd/scripts",
     "IDF_CCACHE_ENABLE": "1",
-    "ESP_ROM_ELF_DIR": "e:\\esp-idf\\tools\\tools\\esp-rom-elfs\\20230320/"
+    "ESP_ROM_ELF_DIR": "e:\\esp-idf\\tools\\tools\\esp-rom-elfs\\20230320/",
+    "OPENOCD_USB_ADAPTER_LOCATION": "2-4.3",
+    "IDF_TARGET": "esp32s3"
   },
-  "clangd.path": "C:\\Espressif\\tools\\esp-clang\\esp-20.1.1_20250829\\esp-clang\\bin\\clangd.exe",
+  "clangd.path": "C:\\Espressif\\tools\\esp-clang\\esp-18.1.2_20240912\\esp-clang\\bin\\clangd.exe",
   "clangd.arguments": [
     "--background-index",
     "--query-driver=**",
-    "--compile-commands-dir=h:\\github-repository\\Thermal-ESP32-Demo\\Source_Codes\\senxorESP32S3\\build"
-  ]
+    "--compile-commands-dir=h:\\gitlab-repository\\Thermal-ESP32-Demo\\senxorESP32S3\\build"
+  ],
+  "idf.port": "COM58"
 }
